@@ -1,0 +1,57 @@
+# Step 1 - Board Size
+
+N = 4
+
+board = [[0] * N for i in range(N)]
+
+
+# Step 2 - Check Safe Position
+
+def safe(row, col):
+
+    # Check row
+    for i in range(col):
+
+        if board[row][i] == 1:
+
+            return False
+
+    return True
+
+
+# Step 3 - Solve Function
+
+def solve(col):
+
+    if col >= N:
+
+        return True
+
+    for i in range(N):
+
+        if safe(i, col):
+
+            board[i][col] = 1
+
+            # Recursive call
+            if solve(col + 1):
+
+                return True
+
+            # Backtracking
+            board[i][col] = 0
+
+    return False
+
+
+# Step 4 - Call Function
+
+solve(0)
+
+
+# Step 5 - Display Board
+
+for row in board:
+
+    print(row)
+    

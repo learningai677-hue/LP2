@@ -1,0 +1,66 @@
+# Step 1 - Create Graph with Cost
+
+graph = {
+    'A': [('B', 1), ('C', 3)],
+    'B': [('D', 1), ('E', 5)],
+    'C': [('F', 2)],
+    'D': [],
+    'E': [('F', 1)],
+    'F': []
+}
+
+
+# Step 2 - Define Heuristic Values
+
+# Heuristic = estimated cost to goal
+
+heuristic = {
+    'A': 6,
+    'B': 4,
+    'C': 4,
+    'D': 2,
+    'E': 1,
+    'F': 0
+}
+
+
+# Step 3 - A* Function
+
+def a_star(start, goal):
+
+    open_list = [(start, 0)]   # Nodes to explore
+
+    visited = []
+
+    while open_list:
+
+        # Sort according to minimum cost
+        open_list.sort(key=lambda x: x[1])
+
+        node, cost = open_list.pop(0)
+
+        print(node)
+
+        # Goal condition
+        if node == goal:
+
+            print("Goal Reached")
+
+            return
+
+        visited.append(node)
+
+        # Visit neighbouring nodes
+        for neighbour, weight in graph[node]:
+
+            if neighbour not in visited:
+
+                # f(n) = g(n) + h(n)
+                f_cost = cost + weight + heuristic[neighbour]
+
+                open_list.append((neighbour, f_cost))
+
+
+# Step 4 - Call Function
+
+a_star('A', 'F')

@@ -1,0 +1,59 @@
+# Step 1 - Create Graph using Matrix
+
+graph = [
+    [0, 4, 0, 0, 8],
+    [4, 0, 8, 0, 11],
+    [0, 8, 0, 7, 2],
+    [0, 0, 7, 0, 9],
+    [8, 11, 2, 9, 0]
+]
+
+vertices = 5
+
+
+# Step 2 - Initialize Distance List
+
+distance = [999] * vertices
+
+distance[0] = 0   # Source vertex distance
+
+
+visited = [False] * vertices
+
+
+# Step 3 - Dijkstra Algorithm
+
+for i in range(vertices):
+
+    minimum = 999
+
+    u = 0
+
+    # Find minimum distance vertex
+    for j in range(vertices):
+
+        if not visited[j] and distance[j] < minimum:
+
+            minimum = distance[j]
+
+            u = j
+
+    visited[u] = True
+
+    # Update distance values
+    for v in range(vertices):
+
+        if (graph[u][v] > 0 and
+            not visited[v] and
+            distance[v] > distance[u] + graph[u][v]):
+
+            distance[v] = distance[u] + graph[u][v]
+
+
+# Step 4 - Display Shortest Distances
+
+print("Shortest Distance from Source")
+
+for i in range(vertices):
+
+    print(i, ":", distance[i])

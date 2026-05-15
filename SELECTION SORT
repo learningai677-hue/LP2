@@ -1,0 +1,37 @@
+# Step 1 - Create List
+
+arr = [64, 25, 12, 22, 11]
+
+
+# Step 2 - Display Original Array
+
+print("Original Array")
+
+print(arr)
+
+
+# Step 3 - Selection Sort
+
+n = len(arr)
+
+for i in range(n):
+
+    # Assume current element is minimum
+    min_index = i
+
+    # Search smaller element
+    for j in range(i + 1, n):
+
+        if arr[j] < arr[min_index]:
+
+            min_index = j
+
+    # Swap smallest element
+    arr[i], arr[min_index] = arr[min_index], arr[i]
+
+
+# Step 4 - Display Sorted Array
+
+print("Sorted Array")
+
+print(arr)
